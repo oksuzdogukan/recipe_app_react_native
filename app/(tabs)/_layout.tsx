@@ -7,15 +7,14 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarShowLabel: false,
         headerShown: false,
         tabBarActiveTintColor: COLORS.primary,
         tabBarStyle: {
-          backgroundColor: "black",
+          backgroundColor: COLORS.light,
           borderTopWidth: 0,
           position: "absolute",
-          elevation: 0,
-          height: 55,
+          elevation: 1,
+          height: 70,
           paddingBottom: 8,
         },
       }}
@@ -23,16 +22,18 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          tabBarIcon: ({ size, color }) => (
-            <Ionicons name="home" size={size} color={color} />
+          title: "Ana Ekran",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="home" size={28} color={color} />
           ),
         }}
       />
       <Tabs.Screen
         name="favorites"
         options={{
-          tabBarIcon: ({ size, color }) => (
-            <Ionicons name="heart" size={size} color={color} />
+          title: "Favoriler",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="heart" size={28} color={color} />
           ),
         }}
       />
