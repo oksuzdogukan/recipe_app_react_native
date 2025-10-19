@@ -1,9 +1,9 @@
 import { getRandomRecipes } from "@/api/recipeApi";
+import DropdownComponent from "@/components/DropdownFilter";
 import { COLORS } from "@/constants/theme";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
-import DropDownPicker from "react-native-dropdown-picker";
 
 export default function Index() {
   const [randomRecipes, setRandomReciper] = useState<any[]>([]);
@@ -12,19 +12,38 @@ export default function Index() {
 
   const [searchText, onChangeSearchText] = useState("Tarif ara");
 
-  const [kategoriOpen, setKategoriOpen] = useState(false);
-  const [kategoriValue, setKategoriValue] = useState<string | null>(null);
-  const [kategoriItems, setKategoriItems] = useState([
-    { label: "Kategori1", value: "kategori1" },
-    { label: "Kategori2", value: "kategori2" },
-  ]);
+  const dataCategory = [
+    { label: "Kategori 1", value: "1" },
+    { label: "Kategori 2", value: "2" },
+    { label: "Kategori 3", value: "3" },
+    { label: "Kategori 4", value: "4" },
+    { label: "Kategori 5", value: "5" },
+    { label: "Kategori 6", value: "6" },
+    { label: "Kategori 7", value: "7" },
+    { label: "Kategori 8", value: "8" },
+  ];
 
-  const [beslenmeOpen, setBeslenmeOpen] = useState(false);
-  const [beslenmeValue, setBeslenmeValue] = useState<string[] | null>(null);
-  const [beslenmeItems, setBeslenmeItems] = useState([
-    { label: "Beslenme1", value: "beslenme1" },
-    { label: "Beslenme2", value: "beslenme2" },
-  ]);
+  const dataBeslenme = [
+    { label: "Beslenme 1", value: "1" },
+    { label: "Beslenme 2", value: "2" },
+    { label: "Beslenme 3", value: "3" },
+    { label: "Beslenme 4", value: "4" },
+    { label: "Beslenme 5", value: "5" },
+    { label: "Beslenme 6", value: "6" },
+    { label: "Beslenme 7", value: "7" },
+    { label: "Beslenme 8", value: "8" },
+  ];
+
+  const dataDiet = [
+    { label: "Diet 1", value: "1" },
+    { label: "Diet 2", value: "2" },
+    { label: "Diet 3", value: "3" },
+    { label: "Diet 4", value: "4" },
+    { label: "Diet 5", value: "5" },
+    { label: "Diet 6", value: "6" },
+    { label: "Diet 7", value: "7" },
+    { label: "Diet 8", value: "8" },
+  ];
 
   useEffect(() => {
     const fetchRandom = async () => {
@@ -33,7 +52,7 @@ export default function Index() {
       try {
         const data = await getRandomRecipes();
         setRandomReciper(data);
-        console.log(data);
+        // console.log(data);
       } catch (error) {
         setErrorMsg("Tarifler Alinamadi");
       } finally {
@@ -66,32 +85,9 @@ export default function Index() {
 
         {/* Filter Area */}
         <View style={styles.filterContainer}>
-          <DropDownPicker
-            containerStyle={styles.filter}
-            dropDownContainerStyle={{ backgroundColor: COLORS.light }}
-            open={kategoriOpen}
-            value={kategoriValue}
-            items={kategoriItems}
-            setOpen={setKategoriOpen}
-            setItems={setKategoriItems}
-            setValue={setKategoriValue}
-            placeholder="Kategori"
-          />
-
-          <DropDownPicker
-            containerStyle={styles.filter}
-            dropDownContainerStyle={{ backgroundColor: COLORS.light }}
-            multiple={true}
-            min={0}
-            max={2}
-            open={beslenmeOpen}
-            value={beslenmeValue}
-            items={beslenmeItems}
-            setOpen={setBeslenmeOpen}
-            setItems={setBeslenmeItems}
-            setValue={setBeslenmeValue}
-            placeholder="Beslenme"
-          />
+          <DropdownComponent data={dataCategory} placeholder="Kategori" />
+          <DropdownComponent data={dataBeslenme} placeholder="Beslenme" />
+          <DropdownComponent data={dataDiet} placeholder="Diyet" />
         </View>
       </View>
     </View>
@@ -121,12 +117,6 @@ const styles = StyleSheet.create({
   },
   filterContainer: {
     flexDirection: "row",
-    gap: 20,
-  },
-  filter: {
-    width: 125,
-    backgroundColor: COLORS.gray,
-    borderWidth: 0,
-    borderRadius: 10,
+    justifyContent: "center",
   },
 });
