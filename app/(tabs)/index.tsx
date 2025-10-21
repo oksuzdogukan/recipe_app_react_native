@@ -1,9 +1,19 @@
-import { getRandomRecipes } from "@/api/recipeApi";
 import DropdownComponent from "@/components/DropdownFilter";
+import RecipeCard from "@/components/RecipeCard";
 import { COLORS } from "@/constants/theme";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import React, { useEffect, useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  Dimensions,
+  FlatList,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+
+const { width } = Dimensions.get("window");
+const CARD_WIDTH = (width - 48) / 2;
 
 export default function Index() {
   const [randomRecipes, setRandomReciper] = useState<any[]>([]);
@@ -50,8 +60,8 @@ export default function Index() {
       setLoading(true);
 
       try {
-        const data = await getRandomRecipes();
-        setRandomReciper(data);
+        // const data = await getRandomRecipes();
+        // setRandomReciper(data);
         // console.log(data);
       } catch (error) {
         setErrorMsg("Tarifler Alinamadi");
@@ -62,6 +72,7 @@ export default function Index() {
 
     fetchRandom();
   }, []);
+
   return (
     <View style={styles.container}>
       {/* Header */}
@@ -89,6 +100,51 @@ export default function Index() {
           <DropdownComponent data={dataBeslenme} placeholder="Beslenme" />
           <DropdownComponent data={dataDiet} placeholder="Diyet" />
         </View>
+      </View>
+
+      {/* Recipes Section */}
+      <View style={styles.recipeSection}>
+        <FlatList
+          data={[
+            {
+              id: "41",
+              title: "corba",
+            },
+            {
+              id: "42",
+              title: "ymeek",
+            },
+            {
+              id: "43",
+              title: "ymeek",
+            },
+            {
+              id: "44",
+              title: "ymeek",
+            },
+            {
+              id: "45",
+              title: "ymeek",
+            },
+            {
+              id: "45",
+              title: "ymeek",
+            },
+          ]}
+          keyExtractor={(item) => item.id.toString()}
+          numColumns={2}
+          columnWrapperStyle={{
+            justifyContent: "space-between",
+            marginBottom: 16,
+          }}
+          contentContainerStyle={{
+            paddingHorizontal: 20,
+            paddingBottom: 350,
+          }}
+          renderItem={({ item }) => (
+            <RecipeCard recipe={item} width={CARD_WIDTH} />
+          )}
+        />
       </View>
     </View>
   );
@@ -119,4 +175,5 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
   },
+  recipeSection: {},
 });

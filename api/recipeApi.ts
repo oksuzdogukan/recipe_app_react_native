@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_KEY = "d5cad881392243ff883881d41e0e586d";
+const API_KEY = "531d6109168444fc9f40c9c33dd0efc7";
 const BASE_URL = "https://api.spoonacular.com/recipes";
 
 export const getRandomRecipes = async () => {

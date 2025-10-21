@@ -1,10 +1,48 @@
+import { COLORS } from "@/constants/theme";
+import { router } from "expo-router";
 import React from "react";
-import { Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text } from "react-native";
 
-export default function RecipeCard() {
+type Props = {
+  recipe: any;
+  width: number;
+};
+
+export default function RecipeCard({ recipe, width }: Props) {
   return (
-    <View>
-      <Text>RecipeCard</Text>
-    </View>
+    <Pressable
+      style={[styles.card, { width }]}
+      onPress={() => router.push(`/recipe/${recipe.id}`)}
+    >
+      <Image
+        source={require("../assets/images/kremalimantar.png")}
+        style={styles.image}
+      />
+      <Text style={styles.title}>Kremali Mantar Corbasi</Text>
+      <Text style={styles.desc}>Zengin ve doyurucu bir corba</Text>
+    </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  card: {
+    flexGrow: 0,
+    flexShrink: 0,
+    padding: 8,
+    marginBottom: 10,
+  },
+  image: {
+    width: "100%",
+    height: 150,
+    borderRadius: 15,
+  },
+  title: {
+    fontWeight: "bold",
+    fontSize: 16,
+    color: COLORS.dark,
+  },
+  desc: {
+    fontSize: 12,
+    color: "gray",
+  },
+});
