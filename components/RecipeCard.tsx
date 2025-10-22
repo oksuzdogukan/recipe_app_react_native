@@ -18,7 +18,7 @@ export default function RecipeCard({ recipe, width }: Props) {
         source={require("../assets/images/kremalimantar.png")}
         style={styles.image}
       />
-      <Text style={styles.title}>Kremali Mantar Corbasi</Text>
+      <Text style={styles.title}>Kremali Mantar Corbasi {recipe.id}</Text>
       <Text style={styles.desc}>Zengin ve doyurucu bir corba</Text>
     </Pressable>
   );
@@ -30,6 +30,8 @@ const styles = StyleSheet.create({
     flexShrink: 0,
     padding: 8,
     marginBottom: 10,
+    backgroundColor: "#cac7c710",
+    borderRadius: 15,
   },
   image: {
     width: "100%",

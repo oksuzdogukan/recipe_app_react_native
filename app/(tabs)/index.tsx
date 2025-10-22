@@ -77,7 +77,9 @@ export default function Index() {
     <View style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <Text style={{ fontSize: 28, fontWeight: "bold" }}>Tarifler</Text>
+        <Text style={{ fontSize: 28, fontWeight: "bold" }}>
+          Ne Pişirmek İstersin?
+        </Text>
 
         {/* Input Area */}
         <View style={styles.inputContainer}>
@@ -103,7 +105,7 @@ export default function Index() {
       </View>
 
       {/* Recipes Section */}
-      <View style={styles.recipeSection}>
+      <View>
         <FlatList
           data={[
             {
@@ -127,7 +129,7 @@ export default function Index() {
               title: "ymeek",
             },
             {
-              id: "45",
+              id: "46",
               title: "ymeek",
             },
           ]}
@@ -175,5 +177,4 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
   },
-  recipeSection: {},
 });
